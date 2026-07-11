@@ -1,25 +1,33 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans, Syne } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const syne = Syne({
+  variable: "--font-syne",
   subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const plexSans = IBM_Plex_Sans({
+  variable: "--font-plex-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
+});
+
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
-  title: "Agent Gate — Hard-eval gate + kill switch for support agents",
+  title: "Agent Gate — a gate for support agents before they go live",
   description:
-    "Block bad support-agent deploys with golden-task evals. Kill switch + audit ledger. Live 60s demo. 3 free design-partner seats.",
+    "Golden-task evals, a kill switch, and a ledger managers can read. Built for teams already running support agents on Zapier, n8n, or custom code. Contact: trefong@gmail.com",
   openGraph: {
-    title: "Agent Gate — stop bad support agents before prod",
+    title: "Agent Gate",
     description:
-      "Hard-eval gate · kill switch · ledger. Demo: pass / fail / deploy blocked. Free design partners.",
+      "Run golden tasks before deploy. Kill switch when something goes wrong. Ledger for managers. Contact: trefong@gmail.com",
     url: "https://agent-gate-alpha.vercel.app",
     siteName: "Agent Gate",
     type: "website",
@@ -34,9 +42,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${syne.variable} ${plexSans.variable} ${plexMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <div className="noise" aria-hidden />
+        {children}
+      </body>
     </html>
   );
 }

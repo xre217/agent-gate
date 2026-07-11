@@ -4,6 +4,8 @@
 
 Not another agent builder. Governance for teams already shipping automations into support and ops.
 
+**Contact:** trefong@gmail.com
+
 ## Quick start
 
 ```bash

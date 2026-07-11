@@ -136,3 +136,44 @@ Do **not** build until validation lands (see `docs/GTM_DIAGNOSIS.md`):
 | hello@magentic.ai | Partner fit |
 
 GitHub: discussion comment + issue #2 comment + LAUNCH.md + release already live.
+
+## Monitor engagement (2026-07-11)
+
+| Source | Who | Signal | Action |
+|--------|-----|--------|--------|
+| Gist launch comment | @solar-flare99 | Positive · built prismor (runtime security between agent/tools) | Replied on gist · complementary invite |
+| Waitlist | — | count still 1 | none |
+| Email | — | no human replies | bounces: vibrantlabs founders@, braintrust hello@ |
+
+Prismor: https://github.com/PrismorSec/prismor
+
+## Helped Prismor (2026-07-11)
+
+- Found bug: `verify_registry.sh` fails — `surface: http` / `blocking: client-side` missing from enums
+- PR: https://github.com/PrismorSec/prismor/pull/175
+- Starred repo · gist follow-up comments to @solar-flare99
+
+### Prismor maintainer note (2026-07-11)
+- Posted stack note on PR #177 (links #175/#176/#177)
+- Waiting on first-time CI approval + review; no new PRs for 48–72h
+
+### Demand push (2026-07-11) — chose Agent Gate free channels over more Prismor PRs
+- Judgment: bottleneck = demand (waitlist=1), not Prismor code; #175–#177 waiting on maintainer
+- Prepared: Dev.to body → clipboard; opened dev.to/new, n8n community, LinkedIn messaging
+- X reply targets + drafts: docs/NEXT_5MIN.md
+- Prismor babysit: all 3 PRs OPEN mergeable, checks empty/action_required; no new PR
+- User action remaining: publish Dev.to + 3 X replies + 3 LinkedIn DMs (~10 min)
+
+### Constraint (2026-07-11): NO SOCIAL MEDIA
+- User rule: no X / LinkedIn / Reddit / Dev.to / public launch posts
+- Strategy: product conversion + Prismor warm path + 1:1 only
+- Updated FREE_CHANNELS.md + NEXT_5MIN.md
+
+### Funnel tighten (2026-07-11)
+- Live: demo-first path, guided dashboard tour, honest apply + email claim
+- URLs: / · /dashboard?tour=1 · /#partners
+
+### Flow Health Check (2026-07-11)
+- Decision: Agent Gate ~80% alpha iced; one-shot DOGE audits match ship-speed + no-social personality
+- App: ~/Projects/flow-health — needs DOGE_RECEIVE_ADDRESS to take payments
+- Goal: 1 paid audit/week ≈ \$150 DOGE-equiv

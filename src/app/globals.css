@@ -1,43 +1,101 @@
 @import "tailwindcss";
 
 :root {
-  --background: #07090d;
-  --foreground: #e8eaef;
-  --card: #0e1219;
-  --card-border: #1c2433;
-  --muted: #8b93a7;
-  --accent: #5b8cff;
-  --accent-dim: #3d5fad;
-  --danger: #f43f5e;
-  --ok: #34d399;
+  --background: #050505;
+  --foreground: #e8e4df;
+  --card: #111111;
+  --card-border: rgba(255, 255, 255, 0.08);
+  --muted: #9a948c;
+  --accent: #c9a227;
+  --danger: #c45c5c;
+  --ok: #5a9a6e;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-plex-sans);
+  --font-display: var(--font-syne);
+  --font-mono: var(--font-plex-mono);
 }
 
 body {
-  background:
-    radial-gradient(1200px 600px at 10% -10%, #152038 0%, transparent 55%),
-    radial-gradient(900px 500px at 90% 0%, #1a1028 0%, transparent 50%),
-    var(--background);
+  background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-family: var(--font-plex-sans), system-ui, sans-serif;
   min-height: 100vh;
 }
 
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-syne), system-ui, sans-serif;
+  font-weight: 700;
+}
+
 ::selection {
-  background: color-mix(in srgb, var(--accent) 40%, transparent);
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.ambient-wrap {
+  position: relative;
+  isolation: isolate;
+}
+
+.ambient-orb {
+  pointer-events: none;
+  position: absolute;
+  top: -8rem;
+  right: -4rem;
+  width: 28rem;
+  height: 28rem;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent) 8%, transparent) 0%,
+    transparent 70%
+  );
+  z-index: -1;
+  animation: orb-drift 20s ease-in-out infinite;
+}
+
+.noise {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.prose-section {
+  max-width: 38rem;
 }
 
 .card {
-  background: color-mix(in srgb, var(--card) 92%, transparent);
+  background: var(--card);
   border: 1px solid var(--card-border);
   border-radius: 1rem;
-  backdrop-filter: blur(8px);
+}
+
+.card-glass {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1rem;
+  backdrop-filter: blur(12px);
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.card-glass:hover {
+  border-color: rgba(255, 255, 255, 0.14);
+  transform: translateY(-2px);
+}
+
+.card-glow {
+  box-shadow: 0 0 80px -20px rgba(201, 162, 39, 0.15);
 }
 
 .btn {
@@ -45,11 +103,14 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  border-radius: 0.6rem;
+  border-radius: 0.75rem;
   padding: 0.5rem 0.9rem;
   font-size: 0.875rem;
   font-weight: 500;
-  transition: all 0.15s ease;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.15s ease;
   cursor: pointer;
   border: 1px solid transparent;
 }
@@ -60,48 +121,295 @@ body {
 }
 
 .btn-primary {
-  background: linear-gradient(180deg, #6b98ff, #4a74e0);
-  color: white;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12) inset;
+  background: #f0ebe4;
+  border-color: #f0ebe4;
+  color: #0a0a0a;
 }
 
 .btn-primary:hover:not(:disabled) {
-  filter: brightness(1.08);
+  transform: scale(1.02);
+  background: #fff;
 }
 
 .btn-ghost {
   background: transparent;
   border-color: var(--card-border);
-  color: var(--foreground);
+  color: var(--muted);
 }
 
 .btn-ghost:hover:not(:disabled) {
-  background: #151b27;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--foreground);
+  border-color: rgba(255, 255, 255, 0.14);
 }
 
 .btn-danger {
-  background: color-mix(in srgb, var(--danger) 18%, transparent);
-  border-color: color-mix(in srgb, var(--danger) 40%, transparent);
-  color: #fda4af;
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+  border-color: color-mix(in srgb, var(--danger) 35%, transparent);
+  color: #d4a0a0;
 }
 
 .btn-danger:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--danger) 28%, transparent);
+  background: color-mix(in srgb, var(--danger) 20%, transparent);
 }
 
 .btn-ok {
-  background: color-mix(in srgb, var(--ok) 16%, transparent);
+  background: color-mix(in srgb, var(--ok) 12%, transparent);
   border-color: color-mix(in srgb, var(--ok) 35%, transparent);
-  color: #6ee7b7;
+  color: #9bc4a8;
 }
 
 .mono {
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
 }
 
-.grid-bg {
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 48px 48px;
+.input-modern {
+  width: 100%;
+  border-radius: 0.75rem;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.625rem 0.75rem;
+  font-size: 0.875rem;
+  color: var(--foreground);
+  outline: none;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.input-modern:focus {
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.status-dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  margin-right: 0.375rem;
+}
+
+.status-dot--ok {
+  background: var(--ok);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--ok) 60%, transparent);
+}
+
+.status-dot--fail {
+  background: var(--danger);
+  animation: pulse-fail 2s ease-in-out infinite;
+}
+
+.ledger-cursor::after {
+  content: "▋";
+  animation: blink 1s step-end infinite;
+  color: var(--muted);
+  margin-left: 2px;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-fail {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--danger) 40%, transparent);
+  }
+  50% {
+    opacity: 0.85;
+    box-shadow: 0 0 12px 2px color-mix(in srgb, var(--danger) 30%, transparent);
+  }
+}
+
+@keyframes orb-drift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-24px, 16px);
+  }
+}
+
+@keyframes ledger-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gate-scan {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.4;
+  }
+  90% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(400%);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-amber {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 12px 2px color-mix(in srgb, var(--accent) 25%, transparent);
+  }
+}
+
+.eval-bar {
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  margin-top: 0.375rem;
+}
+
+.eval-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.8s ease;
+}
+
+.eval-bar-fill--ok {
+  background: var(--ok);
+}
+
+.eval-bar-fill--fail {
+  background: var(--danger);
+}
+
+.eval-bar-threshold {
+  position: relative;
+}
+
+.eval-bar-threshold::after {
+  content: "";
+  position: absolute;
+  left: 80%;
+  top: -2px;
+  bottom: -2px;
+  width: 1px;
+  background: var(--accent);
+  opacity: 0.6;
+}
+
+.kill-armed {
+  animation: pulse-amber 1.5s ease-in-out infinite;
+}
+
+.gate-scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--accent) 50%, transparent),
+    transparent
+  );
+  animation: gate-scan 2s ease-in-out;
+  pointer-events: none;
+}
+
+.ledger-enter {
+  animation: ledger-enter 0.35s ease both;
+}
+
+.deploy-flash {
+  animation: pulse-fail 0.6s ease 2;
+}
+
+.animate-in {
+  animation: fade-up 0.6s ease both;
+}
+
+.animate-in-delay-1 {
+  animation-delay: 0.1s;
+}
+
+.animate-in-delay-2 {
+  animation-delay: 0.2s;
+}
+
+.animate-in-delay-3 {
+  animation-delay: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-in,
+  .animate-in-delay-1,
+  .animate-in-delay-2,
+  .animate-in-delay-3 {
+    animation: none;
+  }
+
+  .ambient-orb {
+    animation: none;
+  }
+
+  .status-dot--fail {
+    animation: none;
+  }
+
+  .ledger-cursor::after {
+    animation: none;
+  }
+
+  .kill-armed {
+    animation: none;
+  }
+
+  .ledger-enter {
+    animation: none;
+  }
+
+  .gate-scan-line {
+    animation: none;
+    display: none;
+  }
+
+  .deploy-flash {
+    animation: none;
+  }
+
+  .eval-bar-fill {
+    transition: none;
+  }
+
+  .card-glass:hover {
+    transform: none;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    transform: none;
+  }
 }

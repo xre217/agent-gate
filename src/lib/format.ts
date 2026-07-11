@@ -18,26 +18,26 @@ export function relativeTime(iso: string | null | undefined): string {
 export function statusColor(status: string): string {
   switch (status) {
     case "live":
-      return "bg-emerald-500/15 text-emerald-300 ring-emerald-500/30";
+      return "bg-[#5a9a6e]/15 text-[#9bc4a8] ring-[#5a9a6e]/30";
     case "gated":
-      return "bg-sky-500/15 text-sky-300 ring-sky-500/30";
+      return "bg-[#c9a227]/15 text-[#d4b85a] ring-[#c9a227]/30";
     case "killed":
-      return "bg-rose-500/15 text-rose-300 ring-rose-500/30";
+      return "bg-[#c45c5c]/15 text-[#d4a0a0] ring-[#c45c5c]/30";
     case "draft":
     default:
-      return "bg-zinc-500/15 text-zinc-300 ring-zinc-500/30";
+      return "bg-white/5 text-[#9a948c] ring-white/10";
   }
 }
 
 export function riskColor(tier: string): string {
   switch (tier) {
     case "critical":
-      return "text-rose-400";
+      return "text-[#c45c5c]";
     case "high":
-      return "text-orange-400";
+      return "text-[#c9a227]";
     case "medium":
-      return "text-amber-400";
+      return "text-[#9a948c]";
     default:
-      return "text-zinc-400";
+      return "text-[#6b6560]";
   }
 }

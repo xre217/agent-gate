@@ -12,6 +12,7 @@ Not another chatbot. A thin control plane for agents you already run (Zapier / n
 | **Design partners (3 free seats)** | https://agent-gate-alpha.vercel.app/#partners |
 | **GitHub** | https://github.com/xre217/agent-gate |
 | **Release** | https://github.com/xre217/agent-gate/releases/tag/v0.1.0-design-partners |
+| **Email** | trefong@gmail.com |
 
 ## What it does
 
@@ -29,4 +30,5 @@ Not another chatbot. A thin control plane for agents you already run (Zapier / n
 3 free design partners · 2-week setup · then $99/mo or walk.
 
 Apply: https://agent-gate-alpha.vercel.app/#partners  
+Email: trefong@gmail.com  
 Or open an issue: https://github.com/xre217/agent-gate/issues/2  

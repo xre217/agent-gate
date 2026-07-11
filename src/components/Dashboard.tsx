@@ -200,8 +200,8 @@ export function Dashboard() {
 
   if (loading || !state) {
     return (
-      <div className="mx-auto max-w-6xl px-4 py-20 text-zinc-500">
-        Loading control plane…
+      <div className="mx-auto max-w-6xl px-4 py-20 text-[var(--muted)]">
+        Loading workspace…
       </div>
     );
   }
@@ -212,39 +212,31 @@ export function Dashboard() {
 
   const tourCopy =
     tourStep === 1
-      ? "Step 1/3 — Click “Run eval gate” on Support Copilot (staging)."
+      ? "Run eval on Support Copilot (staging)."
       : tourStep === 2
-        ? "Step 2/3 — Now run eval on Support Copilot (broken prompt)."
+        ? "Now run eval on Support Copilot (broken prompt)."
         : tourStep === 3
-          ? "Step 3/3 — Click Deploy on the broken agent. It should be blocked."
+          ? "Try Deploy on the broken agent — it should be blocked."
           : tourStep >= 4
-            ? "That’s the product. Claim a free design-partner seat if you run a real support agent."
+            ? "That's the product. Send a note if you run a real support agent."
             : "";
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 space-y-6">
       {flash && (
-        <div
-          className={`rounded-xl border px-4 py-3 text-sm ${
-            flash.kind === "ok"
-              ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-200"
-              : flash.kind === "err"
-                ? "border-rose-500/30 bg-rose-500/10 text-rose-200"
-                : "border-sky-500/30 bg-sky-500/10 text-sky-200"
-          }`}
-        >
+        <div className="card-glass px-4 py-3 text-sm text-[#e8e4df]">
           {flash.text}
         </div>
       )}
 
       {showTour && (
-        <div className="rounded-xl border border-sky-500/35 bg-sky-500/10 px-4 py-3 text-sm text-sky-50">
+        <div className="card-glass px-4 py-3 text-sm text-[#e8e4df]">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <div className="text-[11px] uppercase tracking-wide text-sky-300/90 mono">
-                Guided demo · no signup
+              <div className="text-xs text-[#9a948c] mono">
+                Guided demo
               </div>
-              <p className="mt-1 text-sky-50/95">{tourCopy}</p>
+              <p className="mt-1">{tourCopy}</p>
             </div>
             <div className="flex gap-2 shrink-0">
               {!showTour || tourStep < 4 ? (
@@ -264,19 +256,19 @@ export function Dashboard() {
                   className="btn btn-primary text-xs"
                   onClick={() => setShowApply(true)}
                 >
-                  Apply free seat
+                  Send a note
                 </button>
               )}
             </div>
           </div>
-          <ol className="mt-3 grid sm:grid-cols-3 gap-2 text-xs text-sky-100/80">
-            <li className={tourStep >= 1 ? "text-emerald-300" : ""}>
+          <ol className="mt-3 grid sm:grid-cols-3 gap-2 text-xs text-[#9a948c]">
+            <li className={tourStep >= 1 ? "text-[#9bc4a8]" : ""}>
               1. Eval good agent {goodAgent?.lastEvalScore != null && goodAgent.lastEvalScore >= 0.8 ? "✓" : ""}
             </li>
-            <li className={tourStep >= 2 ? "text-emerald-300" : ""}>
+            <li className={tourStep >= 2 ? "text-[#9bc4a8]" : ""}>
               2. Eval broken agent {badAgent?.lastEvalScore != null && badAgent.lastEvalScore < 0.8 ? "✓" : ""}
             </li>
-            <li className={tourStep >= 4 ? "text-emerald-300" : ""}>
+            <li className={tourStep >= 4 ? "text-[#9bc4a8]" : ""}>
               3. Deploy blocked ✓ when done
             </li>
           </ol>
@@ -284,10 +276,10 @@ export function Dashboard() {
       )}
 
       {!showTour && (
-        <div className="rounded-xl border border-white/10 bg-black/25 px-4 py-3 text-sm text-zinc-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div className="card-glass px-4 py-3 text-sm text-[var(--muted)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <p>
-            <span className="text-zinc-100 font-medium">60s path:</span> eval the
-            staging agent → eval the broken prompt → try Deploy on the failed one.
+            <span className="text-[#e8e4df]">60s path:</span> eval staging → eval
+            broken prompt → try Deploy on the failed one.
           </p>
           <button
             type="button"
@@ -304,17 +296,17 @@ export function Dashboard() {
 
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">
-            Control plane
+          <h1 className="font-display text-2xl tracking-tight text-[#f0ebe4]">
+            Workspace
           </h1>
-          <p className="text-sm text-zinc-400 mt-1">
+          <p className="text-sm text-[var(--muted)] mt-1">
             Eval pack: {pack?.name ?? "—"} · threshold{" "}
             {pct(pack?.threshold ?? null)}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Link href="/#partners" className="btn btn-ghost">
-            Free partner seat
+            Design partners
           </Link>
           <button
             type="button"
@@ -336,34 +328,34 @@ export function Dashboard() {
       </div>
 
       {state.runtime?.ephemeral && (
-        <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-100">
+        <div className="rounded-xl border border-[#c9a227]/30 bg-[#c9a227]/10 px-4 py-3 text-sm text-[#d4b85a]">
           Ephemeral storage: state may reset on cold start. Set
           BLOB_READ_WRITE_TOKEN for durable Blob storage.
         </div>
       )}
       {state.runtime && !state.runtime.ephemeral && state.runtime.storage === "blob" && (
-        <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/10 px-4 py-2.5 text-xs text-emerald-200/90">
+        <div className="rounded-xl border border-[#5a9a6e]/25 bg-[#5a9a6e]/10 px-4 py-2.5 text-xs text-[#9bc4a8]">
           Durable storage: Vercel Blob · waitlist & workspace survive redeploys
         </div>
       )}
 
       {state.globalKill && (
-        <div className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-100 flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-rose-400 animate-pulse" />
+        <div className="rounded-xl border border-[#c45c5c]/40 bg-[#c45c5c]/10 px-4 py-3 text-sm text-[#d4a0a0] flex items-center gap-2">
+          <span className="h-2 w-2 rounded-full bg-[#c45c5c] animate-pulse" />
           GLOBAL KILL is armed — all deploys and runs are blocked
         </div>
       )}
 
-      <section className="card p-5">
+      <section className="card-glass p-5">
         <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
           <div className="min-w-0 flex-1">
             <h2 className="font-medium">Connect real agents</h2>
-            <p className="text-xs text-zinc-500 mt-1 max-w-xl">
+            <p className="text-xs text-[var(--muted)] mt-1 max-w-xl">
               POST run events from Zapier, n8n, or your bot. Kill switch and live
               status are enforced before the run is logged as allowed.
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-2">
-              <code className="mono text-xs bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sky-200 break-all">
+              <code className="mono text-xs bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-[#d4b85a] break-all">
                 {state.apiKey}
               </code>
               <button type="button" className="btn btn-ghost" onClick={() => void copyKey()}>
@@ -378,7 +370,7 @@ export function Dashboard() {
                 Rotate
               </button>
             </div>
-            <pre className="mt-3 mono text-[11px] text-zinc-400 bg-black/35 border border-white/5 rounded-lg p-3 overflow-x-auto whitespace-pre-wrap">
+            <pre className="mt-3 mono text-[11px] text-[var(--muted)] bg-black/35 border border-white/5 rounded-lg p-3 overflow-x-auto whitespace-pre-wrap">
 {`curl -X POST ${typeof window !== "undefined" ? window.location.origin : ""}/api/ingest \\
   -H "Authorization: Bearer ${state.apiKey}" \\
   -H "Content-Type: application/json" \\
@@ -388,12 +380,12 @@ export function Dashboard() {
           <div className="w-full md:w-72 shrink-0">
             <div className="flex items-center justify-between mb-2">
               <h3 className="text-sm font-medium">Ingested runs</h3>
-              <span className="text-[11px] text-zinc-500 mono">
+              <span className="text-[11px] text-[var(--muted)] mono">
                 {(state.ingestedRuns ?? []).length}
               </span>
             </div>
             {(state.ingestedRuns ?? []).length === 0 ? (
-              <p className="text-xs text-zinc-500">
+              <p className="text-xs text-[var(--muted)]">
                 No external runs yet — send a webhook.
               </p>
             ) : (
@@ -406,16 +398,16 @@ export function Dashboard() {
                     <div className="flex justify-between gap-2">
                       <span
                         className={
-                          r.allowed ? "text-emerald-400" : "text-rose-400"
+                          r.allowed ? "text-[var(--ok)]" : "text-[var(--danger)]"
                         }
                       >
                         {r.allowed ? "allowed" : "blocked"}
                       </span>
-                      <span className="text-zinc-600">
+                      <span className="text-[#6b6560]">
                         {relativeTime(r.createdAt)}
                       </span>
                     </div>
-                    <p className="text-zinc-400 truncate">
+                    <p className="text-[var(--muted)] truncate">
                       {r.source} · {r.agentKey}
                       {r.reason ? ` — ${r.reason}` : ""}
                     </p>
@@ -429,10 +421,10 @@ export function Dashboard() {
 
       <div className="grid lg:grid-cols-3 gap-4">
         <div className="lg:col-span-2 space-y-4">
-          <section className="card p-5">
+          <section className="card-glass p-5">
             <div className="flex items-center justify-between mb-4">
               <h2 className="font-medium">Agent registry</h2>
-              <span className="text-xs text-zinc-500 mono">
+              <span className="text-xs text-[var(--muted)] mono">
                 {state.agents.length} agents
               </span>
             </div>
@@ -442,7 +434,7 @@ export function Dashboard() {
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}
                 placeholder="Register new agent name…"
-                className="flex-1 rounded-lg bg-black/40 border border-white/10 px-3 py-2 text-sm outline-none focus:border-sky-500/50"
+                className="flex-1 input-modern"
               />
               <button
                 type="submit"
@@ -465,9 +457,9 @@ export function Dashboard() {
                 return (
                 <li
                   key={agent.id}
-                  className={`rounded-xl border bg-black/25 p-4 ${
+                  className={`rounded-lg border bg-black/30 p-4 ${
                     highlight
-                      ? "border-sky-400/50 ring-2 ring-sky-500/30"
+                      ? "border-[#c9a227]/50 ring-2 ring-[#c9a227]/20"
                       : "border-white/8"
                   }`}
                 >
@@ -476,12 +468,12 @@ export function Dashboard() {
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="font-medium">{agent.name}</span>
                         {isGood && (
-                          <span className="text-[10px] uppercase tracking-wide px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-500/30">
+                          <span className="text-[10px] uppercase tracking-wide px-2 py-0.5 rounded-full bg-[#5a9a6e]/15 text-[#9bc4a8] ring-1 ring-[#5a9a6e]/30">
                             demo · should pass
                           </span>
                         )}
                         {isBad && (
-                          <span className="text-[10px] uppercase tracking-wide px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 ring-1 ring-rose-500/30">
+                          <span className="text-[10px] uppercase tracking-wide px-2 py-0.5 rounded-full bg-[#c45c5c]/15 text-[#d4a0a0] ring-1 ring-[#c45c5c]/30">
                             demo · should fail
                           </span>
                         )}
@@ -496,7 +488,7 @@ export function Dashboard() {
                           {agent.riskTier} risk
                         </span>
                       </div>
-                      <p className="text-xs text-zinc-500 mt-1">
+                      <p className="text-xs text-[var(--muted)] mt-1">
                         {agent.description || "No description"} · owner{" "}
                         {agent.owner} · last eval {pct(agent.lastEvalScore)}{" "}
                         {agent.lastEvalAt
@@ -557,20 +549,20 @@ export function Dashboard() {
           </section>
 
           {(showApply || tourStep >= 4) && (
-            <section className="card p-5 border border-emerald-500/25">
-              <h2 className="font-medium text-white">You saw the gate work</h2>
-              <p className="text-sm text-zinc-400 mt-1 mb-4">
-                Free design partner: I wire this to your support agent in 30 min ·
-                2 weeks free · then $99/mo or walk.
+            <section className="card-glass p-5">
+              <h2 className="font-medium text-[#f0ebe4]">You saw the gate work</h2>
+              <p className="text-sm text-[#9a948c] mt-1 mb-4">
+                If you run a support agent, send a note — I&apos;ll wire this to
+                your stack in a 30-minute call.
               </p>
               <WaitlistForm compact />
             </section>
           )}
 
           {lastRun && (
-            <section className="card p-5">
+            <section className="card-glass p-5">
               <h2 className="font-medium mb-1">Last eval detail</h2>
-              <p className="text-xs text-zinc-500 mb-4 mono">
+              <p className="text-xs text-[var(--muted)] mb-4 mono">
                 {lastRun.id} · score {pct(lastRun.score)} · threshold{" "}
                 {pct(lastRun.threshold)} ·{" "}
                 {lastRun.passed ? "PASS" : "FAIL"}
@@ -582,14 +574,14 @@ export function Dashboard() {
                     className="flex items-start justify-between gap-3 text-sm border-b border-white/5 pb-2"
                   >
                     <div>
-                      <div className="text-zinc-200">{c.caseName}</div>
-                      <div className="text-xs text-zinc-500 mt-0.5">
+                      <div className="text-[#e8e4df]">{c.caseName}</div>
+                      <div className="text-xs text-[var(--muted)] mt-0.5">
                         {c.details}
                       </div>
                     </div>
                     <div
                       className={`mono text-xs shrink-0 ${
-                        c.score >= 0.99 ? "text-emerald-400" : "text-rose-400"
+                        c.score >= 0.99 ? "text-[var(--ok)]" : "text-[var(--danger)]"
                       }`}
                     >
                       {pct(c.score)}
@@ -602,19 +594,19 @@ export function Dashboard() {
         </div>
 
         <div className="space-y-4">
-          <section className="card p-5">
+          <section className="card-glass p-5">
             <h2 className="font-medium mb-3">Eval pack</h2>
             {pack ? (
               <>
-                <p className="text-sm text-zinc-300">{pack.name}</p>
-                <p className="text-xs text-zinc-500 mt-1 leading-relaxed">
+                <p className="text-sm text-[#e8e4df]">{pack.name}</p>
+                <p className="text-xs text-[var(--muted)] mt-1 leading-relaxed">
                   {pack.description}
                 </p>
                 <ul className="mt-3 space-y-1.5">
                   {pack.cases.map((c) => (
                     <li
                       key={c.id}
-                      className="text-xs text-zinc-400 border-l-2 border-sky-500/40 pl-2"
+                      className="text-xs text-[var(--muted)] border-l-2 border-[#c9a227]/40 pl-2"
                     >
                       {c.name}
                     </li>
@@ -622,14 +614,14 @@ export function Dashboard() {
                 </ul>
               </>
             ) : (
-              <p className="text-sm text-zinc-500">No packs loaded</p>
+              <p className="text-sm text-[var(--muted)]">No packs loaded</p>
             )}
           </section>
 
-          <section className="card p-5">
+          <section className="card-glass p-5">
             <div className="flex items-center justify-between mb-3">
               <h2 className="font-medium">Ledger</h2>
-              <span className="text-[11px] text-zinc-500">append-only</span>
+              <span className="text-[11px] text-[var(--muted)]">append-only</span>
             </div>
             <LedgerList events={state.ledger.slice(0, 18)} />
           </section>
@@ -641,19 +633,22 @@ export function Dashboard() {
 
 function LedgerList({ events }: { events: LedgerEvent[] }) {
   if (events.length === 0) {
-    return <p className="text-sm text-zinc-500">No events yet</p>;
+    return <p className="text-sm text-[var(--muted)]">No events yet</p>;
   }
   return (
     <ul className="space-y-2 max-h-[28rem] overflow-y-auto pr-1">
-      {events.map((e) => (
-        <li key={e.id} className="text-xs border-b border-white/5 pb-2">
+      {events.map((e, i) => (
+        <li
+          key={e.id}
+          className={`text-xs border-b border-white/5 pb-2 ${i === 0 ? "ledger-enter" : ""}`}
+        >
           <div className="flex items-center justify-between gap-2">
-            <span className="mono text-[10px] uppercase text-sky-400/90">
+            <span className="mono text-[10px] uppercase text-[var(--accent)]">
               {e.type}
             </span>
-            <span className="text-zinc-600">{relativeTime(e.createdAt)}</span>
+            <span className="text-[#6b6560]">{relativeTime(e.createdAt)}</span>
           </div>
-          <p className="text-zinc-300 mt-0.5 leading-snug">{e.summary}</p>
+          <p className="text-[#e8e4df] mt-0.5 leading-snug">{e.summary}</p>
         </li>
       ))}
     </ul>
