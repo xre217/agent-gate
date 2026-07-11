@@ -123,3 +123,16 @@ Do **not** build until validation lands (see `docs/GTM_DIAGNOSIS.md`):
 - Zapier OAuth plugin
 - Postgres / Neon migration
 - Additional cold email waves (wave 2 already sent)
+
+## Auto wave (40-min break automation)
+
+| To | Angle |
+|----|--------|
+| adam@agentops.ai | Agent observability complementary |
+| founders@vibrantlabs.com | Ragas / eval complementary |
+| team@vibrantlabs.com | Same |
+| hello@flowiseai.com | Agent builder users |
+| hello@dify.ai | Agent apps |
+| hello@magentic.ai | Partner fit |
+
+GitHub: discussion comment + issue #2 comment + LAUNCH.md + release already live.
