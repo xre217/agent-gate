@@ -74,14 +74,25 @@ Do not retry. See `docs/DISTRIBUTION_PIVOT.md` + `docs/PIVOT_PASTE.md`.
 | `docs/LINKEDIN_DMS.md` | 10 DM templates |
 | Reddit | Abandoned |
 
-## Next human actions (pick one, ~5 min)
+## Indie Hackers take-over (2026-07-11)
+
+| Step | Status |
+|------|--------|
+| Account created by user | ✅ |
+| Compose page opened | ✅ `indiehackers.com/post/new` |
+| Body on clipboard | ✅ |
+| Auto-fill script | `scripts/post-indiehackers.command` |
+| Publish click | ⏳ User must click Publish (no IH API / session for Grok) |
+| Live post URL | ⏳ paste to Grok when done |
+
+## Next human actions
 
 | Priority | Channel | Action |
 |----------|---------|--------|
-| 1 | **Indie Hackers** | Paste `docs/PIVOT_PASTE.md` § IH |
-| 2 | **Show HN** | Paste `docs/PIVOT_PASTE.md` § HN |
+| 1 | **Indie Hackers** | **Click Publish** on open compose (body already clipboard) |
+| 2 | **LinkedIn** | 3 DMs from `docs/LINKEDIN_DMS.md` |
 | 3 | **X** | Replies only — `docs/PIVOT_PASTE.md` § X |
-| 4 | **LinkedIn** | Send 3–10 DMs from `docs/LINKEDIN_DMS.md` |
+| ❌ | Reddit / Show HN | Dead / deferred |
 
 ---
 

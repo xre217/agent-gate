@@ -1,7 +1,8 @@
 # Distribution pivot — Reddit out
 
-**Status (2026-07-11):** Reddit took down the post(s). **Reddit is dead as a primary channel.**  
-Do not retry Reddit. Do not ask the user to paste Reddit again.
+**Status (2026-07-11):** Reddit removed posts. Show HN restricted. **Indie Hackers wants ~$200 to post — do not pay.**  
+
+**Primary free guide:** `docs/FREE_CHANNELS.md`
 
 ---
 
@@ -32,16 +33,23 @@ Do not retry Reddit. Do not ask the user to paste Reddit again.
 
 | Channel | Link | Copy |
 |---------|------|------|
-| **Indie Hackers** | https://www.indiehackers.com/post/new | `docs/PIVOT_PASTE.md` § IH |
-| **Show HN** | https://news.ycombinator.com/submit | `docs/PIVOT_PASTE.md` § HN |
+| **Indie Hackers** | https://www.indiehackers.com/post/new | `docs/PIVOT_PASTE.md` § IH · **PRIMARY now** |
 | **X replies** | Search rogue-agent / refund bot posts | `docs/PIVOT_PASTE.md` § X |
 | **LinkedIn DMs** | User sends | `docs/LINKEDIN_DMS.md` |
+| **Show HN** | Blocked for this account (new-user restriction) | **Defer** until karma/culture; see note below |
 
-### Tier 3 — Never primary again
+### Tier 3 — Dead / deferred (do not loop)
 
-- Reddit posts  
-- Reddit API  
+- Reddit posts / Reddit API  
+- Show HN (until HN lifts restriction for this account)  
 - support@ cold blasts  
+
+### Show HN block (2026-07-11)
+
+HN message: temporary restriction on Show HNs due to influx; become a contributor first.  
+Guidelines: https://news.ycombinator.com/showhn.html · https://news.ycombinator.com/newsguidelines.html  
+
+**Do not retry Show HN this week.** Optional later: comment helpfully on 5–10 HN threads over a week, then one Show HN.
 
 ---
 

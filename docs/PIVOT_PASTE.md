@@ -41,30 +41,16 @@ How do you gate agent changes before prod today? Even “we don’t” is useful
 
 ---
 
-## Show HN
+## Show HN — DEFERRED (account restricted)
 
-**URL:** https://news.ycombinator.com/submit  
+HN blocked Show HN for this account (new-user / influx restriction).  
+Do not retry until you’ve contributed on HN for a while.
 
-**Title:**
-```
-Show HN: Agent Gate – hard-eval gate + kill switch for support agents
-```
+**Save for later** (when unlocked):
 
-**Text:**
-```
-I built a thin control plane for teams already running support agents (Zapier/n8n/custom).
-
-- Golden-task eval blocks deploy below threshold
-- Global + per-agent kill switch
-- Append-only ledger for managers
-
-Not another chatbot. Demo: good agent passes, broken prompt fails deploy.
-
-Live: https://agent-gate-alpha.vercel.app/dashboard
-Source: https://github.com/xre217/agent-gate
-
-Looking for 3 design partners (free 2-week setup). Feedback welcome.
-```
+**Title:** `Show HN: Agent Gate – hard-eval gate + kill switch for support agents`  
+**URL:** `https://agent-gate-alpha.vercel.app/dashboard`  
+**Text:** short bullets + github.com/xre217/agent-gate + design partners
 
 ---
 
