@@ -1,36 +1,92 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Agent Gate
 
-## Getting Started
+**Hard-eval control plane for AI agents** — block bad deploys, kill switch, append-only ledger, webhook ingest, one-page audit, waitlist.
 
-First, run the development server:
+Not another agent builder. Governance for teams already shipping automations into support and ops.
+
+## Quick start
 
 ```bash
+cd ~/Projects/agent-gate
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Local: [http://localhost:3000](http://localhost:3000)  
+**Production:** [https://agent-gate-alpha.vercel.app](https://agent-gate-alpha.vercel.app) · details in [`docs/PUBLIC.md`](docs/PUBLIC.md)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Path | What |
+|------|------|
+| `/` | Product + **waitlist** |
+| `/dashboard` | Control plane + **API key / ingest** |
+| `/audit` | Manager audit report |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Golden path (UI)
 
-## Learn More
+1. **Run eval gate** on *Support Copilot (staging)* → PASS → **Deploy** → **Simulate run**
+2. **Run eval gate** on *Support Copilot (broken prompt)* → FAIL → **Deploy** blocked
+3. **Arm global kill** → runs blocked
+4. **Connect real agents** card → copy API key → POST `/api/ingest`
+5. **Audit** → print to PDF
 
-To learn more about Next.js, take a look at the following resources:
+## Webhook ingest
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+# After deploying agent-support-good to live:
+curl -X POST http://localhost:3000/api/ingest \
+  -H "Authorization: Bearer ag_demo_gate_7f3c9e2a" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "agentId": "agent-support-good",
+    "input": "Customer wants a refund",
+    "output": "Processing under 30-day policy…",
+    "source": "zapier"
+  }'
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **200** `allowed: true` — logged to ledger + ingested runs  
+- **409** `allowed: false` — kill switch, not live, or agent killed  
+- **401** invalid API key  
 
-## Deploy on Vercel
+Auth: `Authorization: Bearer <key>`, `x-api-key`, or body `apiKey`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Waitlist
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+curl -X POST http://localhost:3000/api/waitlist \
+  -H "Content-Type: application/json" \
+  -d '{"email":"ops@acme.com","company":"Acme","role":"Head of Support"}'
+```
+
+Stored in `data/waitlist.json`. Count: `GET /api/waitlist?count=1`
+
+## Validation outreach
+
+See [`docs/OUTREACH.md`](docs/OUTREACH.md) — DMs, discovery questions, success/kill criteria.
+
+## API map
+
+| Method | Path | Purpose |
+|--------|------|---------|
+| GET | `/api/state` | Full workspace |
+| POST | `/api/state` | `{ "action": "reset" }` |
+| POST | `/api/agents` | Register agent |
+| POST | `/api/agents/:id/eval` | Hard-eval gate |
+| POST | `/api/agents/:id/deploy` | Deploy if gated |
+| POST | `/api/agents/:id/run` | Simulate run |
+| POST | `/api/agents/:id/kill` | Per-agent kill |
+| POST | `/api/kill` | Global kill `{ "on": true }` |
+| POST | `/api/ingest` | External agent webhook |
+| GET/POST | `/api/workspace/key` | Get / rotate API key |
+| POST | `/api/waitlist` | Join waitlist |
+| GET | `/api/audit` | Audit JSON |
+
+## Stack
+
+- Next.js 16 · TypeScript · Tailwind  
+- Storage: local `data/*.json` or **Vercel Blob** when `BLOB_READ_WRITE_TOKEN` is set  
+- SuperGrok Heavy: product / eval design · Cursor: ship UI  
+
+## Pricing direction
+
+$49–$149/mo starter · higher for audit retention / SSO · support eval pack first wedge.
