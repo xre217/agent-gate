@@ -15,7 +15,7 @@
 
 1. **Design partners free for 2 weeks** (not waitlist vapor) — concrete trade: free setup for feedback + case study rights  
 2. **Founder personal emails** and people *building* agents (n8n freelancers, indie support bots)  
-3. **Public posts** where the pain is already discussed (Reddit, X, IH)  
+3. **Public posts** where the pain is already discussed (IH, X replies, Show HN, GitHub — **not r/SaaS; mod-blocked**)  
 4. **Lead with cost of failure** — refunds, policy lies, legal exposure  
 5. **One vertical** — support agents only  
 

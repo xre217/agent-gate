@@ -61,7 +61,54 @@ Waves 1–3: ~25 touches to support/info/community. **0 replies.** Lessons appli
 
 ---
 
-## YOUR 2-MINUTE JOB (cannot be automated here)
+## Reddit — DEAD (user confirmed take-down; pivot executed)
 
-Open `docs/PUBLIC_POSTS.md` → paste into **r/SaaS**.  
-That is the highest remaining leverage. Cold email alone will not validate this product.
+Do not retry. See `docs/DISTRIBUTION_PIVOT.md` + `docs/PIVOT_PASTE.md`.
+
+## Pivot actions (2026-07-11)
+
+| Action | Status |
+|--------|--------|
+| Founder day-bumps (8) | **SENT** — Reddit-out pivot note |
+| `docs/PIVOT_PASTE.md` | IH + Show HN + X copy |
+| `docs/LINKEDIN_DMS.md` | 10 DM templates |
+| Reddit | Abandoned |
+
+## Next human actions (pick one, ~5 min)
+
+| Priority | Channel | Action |
+|----------|---------|--------|
+| 1 | **Indie Hackers** | Paste `docs/PIVOT_PASTE.md` § IH |
+| 2 | **Show HN** | Paste `docs/PIVOT_PASTE.md` § HN |
+| 3 | **X** | Replies only — `docs/PIVOT_PASTE.md` § X |
+| 4 | **LinkedIn** | Send 3–10 DMs from `docs/LINKEDIN_DMS.md` |
+
+---
+
+## Reply tracking (founder wave — update as replies land)
+
+**Templates:** `docs/REPLY_TEMPLATES.md`  
+**Grok:** say `check replies` to draft responses from Gmail threads.
+
+| Recipient | Sent | Replied | Sentiment | Next action | Call booked |
+|-----------|------|---------|-----------|-------------|-------------|
+| hi@omar.dev | 2026-07-11 | | | | |
+| johnk@grivo.io | 2026-07-11 | | | | |
+| bhanu@sitegpt.ai | 2026-07-11 | | | | |
+| hello@shipfa.st | 2026-07-11 | | | | |
+| hello@madebystudioone.com | 2026-07-11 | | | | |
+| hello@braintrust.dev | 2026-07-11 | | | | |
+| contact@helicone.ai | 2026-07-11 | | | | |
+| contact@patronus.ai | 2026-07-11 | | | | |
+
+---
+
+## Deferred until ≥3 design-partner signals
+
+Do **not** build until validation lands (see `docs/GTM_DIAGNOSIS.md`):
+
+- Stripe / auth / multi-tenant
+- Second eval pack
+- Zapier OAuth plugin
+- Postgres / Neon migration
+- Additional cold email waves (wave 2 already sent)
