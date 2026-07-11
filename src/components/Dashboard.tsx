@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import type {
   Agent,
@@ -8,6 +9,7 @@ import type {
   WorkspaceState,
 } from "@/lib/types";
 import { pct, relativeTime, riskColor, statusColor } from "@/lib/format";
+import { WaitlistForm } from "@/components/WaitlistForm";
 
 type Flash = { kind: "ok" | "err" | "info"; text: string } | null;
 
@@ -19,6 +21,9 @@ export function Dashboard() {
   const [lastRun, setLastRun] = useState<EvalRun | null>(null);
   const [newName, setNewName] = useState("");
   const [copied, setCopied] = useState(false);
+  const [tourStep, setTourStep] = useState(0);
+  const [showTour, setShowTour] = useState(false);
+  const [showApply, setShowApply] = useState(false);
 
   const show = (kind: NonNullable<Flash>["kind"], text: string) => {
     setFlash({ kind, text });
@@ -35,6 +40,15 @@ export function Dashboard() {
   useEffect(() => {
     void refresh();
   }, [refresh]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("tour") === "1") {
+      setShowTour(true);
+      setTourStep(1);
+    }
+  }, []);
 
   async function act(
     key: string,
@@ -57,12 +71,21 @@ export function Dashboard() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Eval failed");
       setLastRun(data.run as EvalRun);
+      const passed = Boolean(data.run.passed);
       show(
-        data.run.passed ? "ok" : "err",
-        data.run.passed
+        passed ? "ok" : "err",
+        passed
           ? `PASSED ${(data.run.score * 100).toFixed(0)}% — ready to deploy`
           : `FAILED ${(data.run.score * 100).toFixed(0)}% — deploy blocked`,
       );
+      // Advance guided tour
+      if (showTour) {
+        if (agent.id === "agent-support-good" && passed && tourStep <= 1) {
+          setTourStep(2);
+        } else if (agent.id === "agent-support-bad" && !passed && tourStep <= 2) {
+          setTourStep(3);
+        }
+      }
     });
   }
 
@@ -74,6 +97,10 @@ export function Dashboard() {
       const data = await res.json();
       if (data.blocked) {
         show("err", `Blocked: ${data.reason}`);
+        if (showTour && agent.id === "agent-support-bad") {
+          setTourStep(4);
+          setShowApply(true);
+        }
         return;
       }
       if (!res.ok) throw new Error(data.error || "Deploy failed");
@@ -180,6 +207,19 @@ export function Dashboard() {
   }
 
   const pack = state.packs[0];
+  const goodAgent = state.agents.find((a) => a.id === "agent-support-good");
+  const badAgent = state.agents.find((a) => a.id === "agent-support-bad");
+
+  const tourCopy =
+    tourStep === 1
+      ? "Step 1/3 — Click “Run eval gate” on Support Copilot (staging)."
+      : tourStep === 2
+        ? "Step 2/3 — Now run eval on Support Copilot (broken prompt)."
+        : tourStep === 3
+          ? "Step 3/3 — Click Deploy on the broken agent. It should be blocked."
+          : tourStep >= 4
+            ? "That’s the product. Claim a free design-partner seat if you run a real support agent."
+            : "";
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 space-y-6">
@@ -197,6 +237,71 @@ export function Dashboard() {
         </div>
       )}
 
+      {showTour && (
+        <div className="rounded-xl border border-sky-500/35 bg-sky-500/10 px-4 py-3 text-sm text-sky-50">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <div className="text-[11px] uppercase tracking-wide text-sky-300/90 mono">
+                Guided demo · no signup
+              </div>
+              <p className="mt-1 text-sky-50/95">{tourCopy}</p>
+            </div>
+            <div className="flex gap-2 shrink-0">
+              {!showTour || tourStep < 4 ? (
+                <button
+                  type="button"
+                  className="btn btn-ghost text-xs"
+                  onClick={() => {
+                    setShowTour(false);
+                    setTourStep(0);
+                  }}
+                >
+                  Dismiss
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className="btn btn-primary text-xs"
+                  onClick={() => setShowApply(true)}
+                >
+                  Apply free seat
+                </button>
+              )}
+            </div>
+          </div>
+          <ol className="mt-3 grid sm:grid-cols-3 gap-2 text-xs text-sky-100/80">
+            <li className={tourStep >= 1 ? "text-emerald-300" : ""}>
+              1. Eval good agent {goodAgent?.lastEvalScore != null && goodAgent.lastEvalScore >= 0.8 ? "✓" : ""}
+            </li>
+            <li className={tourStep >= 2 ? "text-emerald-300" : ""}>
+              2. Eval broken agent {badAgent?.lastEvalScore != null && badAgent.lastEvalScore < 0.8 ? "✓" : ""}
+            </li>
+            <li className={tourStep >= 4 ? "text-emerald-300" : ""}>
+              3. Deploy blocked ✓ when done
+            </li>
+          </ol>
+        </div>
+      )}
+
+      {!showTour && (
+        <div className="rounded-xl border border-white/10 bg-black/25 px-4 py-3 text-sm text-zinc-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <p>
+            <span className="text-zinc-100 font-medium">60s path:</span> eval the
+            staging agent → eval the broken prompt → try Deploy on the failed one.
+          </p>
+          <button
+            type="button"
+            className="btn btn-primary text-xs shrink-0"
+            onClick={() => {
+              setShowTour(true);
+              setTourStep(1);
+            }}
+          >
+            Start guided demo
+          </button>
+        </div>
+      )}
+
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">
@@ -208,6 +313,9 @@ export function Dashboard() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
+          <Link href="/#partners" className="btn btn-ghost">
+            Free partner seat
+          </Link>
           <button
             type="button"
             className={state.globalKill ? "btn btn-ok" : "btn btn-danger"}
@@ -346,15 +454,37 @@ export function Dashboard() {
             </form>
 
             <ul className="space-y-3">
-              {state.agents.map((agent) => (
+              {state.agents.map((agent) => {
+                const isGood = agent.id === "agent-support-good";
+                const isBad = agent.id === "agent-support-bad";
+                const highlight =
+                  showTour &&
+                  ((tourStep === 1 && isGood) ||
+                    (tourStep === 2 && isBad) ||
+                    (tourStep === 3 && isBad));
+                return (
                 <li
                   key={agent.id}
-                  className="rounded-xl border border-white/8 bg-black/25 p-4"
+                  className={`rounded-xl border bg-black/25 p-4 ${
+                    highlight
+                      ? "border-sky-400/50 ring-2 ring-sky-500/30"
+                      : "border-white/8"
+                  }`}
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="font-medium">{agent.name}</span>
+                        {isGood && (
+                          <span className="text-[10px] uppercase tracking-wide px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-500/30">
+                            demo · should pass
+                          </span>
+                        )}
+                        {isBad && (
+                          <span className="text-[10px] uppercase tracking-wide px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 ring-1 ring-rose-500/30">
+                            demo · should fail
+                          </span>
+                        )}
                         <span
                           className={`text-[11px] uppercase tracking-wide px-2 py-0.5 rounded-full ring-1 ${statusColor(agent.status)}`}
                         >
@@ -421,9 +551,21 @@ export function Dashboard() {
                     )}
                   </div>
                 </li>
-              ))}
+                );
+              })}
             </ul>
           </section>
+
+          {(showApply || tourStep >= 4) && (
+            <section className="card p-5 border border-emerald-500/25">
+              <h2 className="font-medium text-white">You saw the gate work</h2>
+              <p className="text-sm text-zinc-400 mt-1 mb-4">
+                Free design partner: I wire this to your support agent in 30 min ·
+                2 weeks free · then $99/mo or walk.
+              </p>
+              <WaitlistForm compact />
+            </section>
+          )}
 
           {lastRun && (
             <section className="card p-5">

@@ -13,9 +13,17 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Agent Gate — Hard-eval control plane for AI agents",
+  title: "Agent Gate — Hard-eval gate + kill switch for support agents",
   description:
-    "Block bad agent deploys. Kill switch. Append-only run ledger. Audit reports managers can read.",
+    "Block bad support-agent deploys with golden-task evals. Kill switch + audit ledger. Live 60s demo. 3 free design-partner seats.",
+  openGraph: {
+    title: "Agent Gate — stop bad support agents before prod",
+    description:
+      "Hard-eval gate · kill switch · ledger. Demo: pass / fail / deploy blocked. Free design partners.",
+    url: "https://agent-gate-alpha.vercel.app",
+    siteName: "Agent Gate",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
