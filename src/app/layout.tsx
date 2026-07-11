@@ -23,11 +23,11 @@ const plexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   title: "Agent Gate — a gate for support agents before they go live",
   description:
-    "Golden-task evals, a kill switch, and a ledger managers can read. Built for teams already running support agents on Zapier, n8n, or custom code. Contact: trefong@gmail.com",
+    "Golden-task evals, a kill switch, and a ledger managers can read. Built for teams already running support agents on Zapier, n8n, or custom code. Contact: trefongwork@gmail.com",
   openGraph: {
     title: "Agent Gate",
     description:
-      "Run golden tasks before deploy. Kill switch when something goes wrong. Ledger for managers. Contact: trefong@gmail.com",
+      "Run golden tasks before deploy. Kill switch when something goes wrong. Ledger for managers. Contact: trefongwork@gmail.com",
     url: "https://agent-gate-alpha.vercel.app",
     siteName: "Agent Gate",
     type: "website",

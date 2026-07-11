@@ -4,7 +4,7 @@
 
 Not another agent builder. Governance for teams already shipping automations into support and ops.
 
-**Contact:** trefong@gmail.com
+**Contact:** trefongwork@gmail.com
 
 ## Quick start
 

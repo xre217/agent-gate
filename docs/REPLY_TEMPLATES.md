@@ -2,7 +2,7 @@
 
 **Demo:** https://agent-gate-alpha.vercel.app/dashboard  
 **Partners apply:** https://agent-gate-alpha.vercel.app/#partners  
-**Direct email:** trefong@gmail.com
+**Direct email:** trefongwork@gmail.com
 
 Say **check replies** in Grok to draft from these when Gmail threads land.
 

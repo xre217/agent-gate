@@ -1,5 +1,5 @@
 /** Public operator / business email — all Agent Gate contact */
-export const OPERATOR_EMAIL = "trefong@gmail.com";
+export const OPERATOR_EMAIL = "trefongwork@gmail.com";
 
 export function mailtoOperator(subject: string, body?: string): string {
   const q = new URLSearchParams({ subject });
