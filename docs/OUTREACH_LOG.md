@@ -28,6 +28,24 @@ Offer: **3 free 2-week design partners** → $99/mo or walk.
 
 ---
 
+## Founder-targeted wave (post Cursor landing verify) — sent 2026-07-11
+
+**Prod deploy:** https://agent-gate-alpha.vercel.app (alias live after `vercel --prod`)  
+**Template:** `docs/DESIGN_PARTNER_POSTS.md` founder DM
+
+| To | Why |
+|----|-----|
+| hi@omar.dev | Founder-personal · agents / support |
+| johnk@grivo.io | Grivo founder |
+| bhanu@sitegpt.ai | SiteGPT founder |
+| hello@shipfa.st | Indie maker distribution |
+| hello@madebystudioone.com | Automation agency |
+| hello@braintrust.dev | Eval platform (complementary) |
+| contact@helicone.ai | LLM observability (complementary) |
+| contact@patronus.ai | AI eval (complementary) |
+
+---
+
 ## Prior waves (mostly support@ — low expected response)
 
 Waves 1–3: ~25 touches to support/info/community. **0 replies.** Lessons applied above.
